@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كمال الدين والوفاة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f1e7; --bg2:#efe7d6; --card:#ffffff; --text:#1c2b29; --muted:#5b6b68;
+  --primary:#0f5c4d; --primary2:#157a65; --accent:#c49a3a; --accent-soft:#f6ead0;
+  --ok:#1b8a52; --bad:#c0392b; --line:#e0d7c3; --shadow:0 6px 22px rgba(15,60,50,.10);
+  --hero1:#0c4a3e; --hero2:#16745f;
+}
+[data-theme="dark"]{
+  --bg:#0e1a19; --bg2:#13231f; --card:#172826; --text:#e6eeec; --muted:#9db3ae;
+  --primary:#3fb59b; --primary2:#52c7ad; --accent:#e0b95a; --accent-soft:#2a2a1c;
+  --ok:#4cc88a; --bad:#ef7a6b; --line:#26403b; --shadow:0 6px 22px rgba(0,0,0,.4);
+  --hero1:#0b2b26; --hero2:#134b3f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Cairo','Segoe UI',Tahoma,'Noto Naskh Arabic',system-ui,sans-serif;background:var(--bg);color:var(--text);
+  display:flex;flex-direction:column;height:100dvh;overflow:hidden;font-size:18px;line-height:1.8;transition:background .3s,color .3s}
+button{font-family:inherit;cursor:pointer}
+.topbar{display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow);z-index:20}
+.brand{font-weight:800;color:var(--primary);font-size:1.05rem;white-space:nowrap}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:.72rem;line-height:1.2}
+.nav-chips{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 4px}
+.nav-chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--text);padding:4px 14px;border-radius:999px;font-size:.85rem;white-space:nowrap;transition:.2s}
+.chip:hover{border-color:var(--primary)}
+.chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:1.1rem;flex:none}
+.icon-btn:hover{border-color:var(--primary)}
+.stage{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:26px 22px 40px;opacity:0;visibility:hidden;transform:translateX(-28px);
+  transition:opacity .45s ease,transform .45s ease,visibility .45s;background:var(--bg)}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.wrap{max-width:1100px;margin:0 auto}
+.slide.active .anim{animation:up .55s both}
+.slide.active .anim:nth-child(2){animation-delay:.06s}
+.slide.active .anim:nth-child(3){animation-delay:.12s}
+.slide.active .anim:nth-child(4){animation-delay:.18s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h2,h3{line-height:1.5}
+.slide-title{font-size:clamp(1.55rem,3.2vw,2.2rem);color:var(--primary);font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:12px}
+.slide-title .ico{font-size:1.9rem}
+.slide-sub{color:var(--muted);margin-bottom:18px}
+.divider{height:4px;width:90px;background:linear-gradient(90deg,var(--accent),transparent);border-radius:4px;margin:6px 0 20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.grid.g2{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+.card h3{color:var(--primary);font-size:1.1rem;margin-bottom:6px}
+.card p,.card li{font-size:1rem}
+.card .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;margin-bottom:8px}
+.say{background:var(--accent-soft);border-right:5px solid var(--accent);border-radius:12px;padding:12px 16px;margin:16px 0;font-size:1rem}
+.say b{color:var(--primary)}
+.big-idea{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border-radius:20px;padding:20px 24px;font-size:1.2rem;font-weight:700;box-shadow:var(--shadow);margin:16px 0}
+.quote{font-size:1.25rem;font-weight:700;text-align:center;padding:22px;background:var(--card);border-radius:20px;border:2px solid var(--accent);box-shadow:var(--shadow)}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--primary);border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:700;margin-left:6px}
+ul.clean{list-style:none}
+ul.clean li{padding:3px 0}
+ul.clean li::before{content:"◆";color:var(--accent);margin-left:8px;font-size:.7rem}
+ol.qs{padding-right:22px}
+ol.qs li{margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;border:0;border-radius:12px;padding:10px 20px;font-size:1rem;font-weight:700;transition:.2s;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.btn:hover{transform:translateY(-2px);background:var(--primary2)}
+.btn.ghost{background:transparent;color:var(--primary);border:2px solid var(--primary);box-shadow:none}
+.btn.small{padding:6px 14px;font-size:.9rem}
+.reveal{display:none;margin-top:12px;background:var(--bg2);border-right:5px solid var(--primary);border-radius:12px;padding:12px 16px}
+.reveal.show{display:block;animation:up .4s both}
+.reveal b{color:var(--primary)}
+.cover{background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.10) 0 120px,transparent 121px),
+  radial-gradient(circle at 85% 85%,rgba(196,154,58,.25) 0 160px,transparent 161px),
+  linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;display:grid;place-items:center;text-align:center}
+.cover .inner{max-width:860px}
+.bismillah{font-family:'Amiri Quran','Amiri','Traditional Arabic',serif;font-size:1.8rem;color:#f3d98b;margin-bottom:8px}
+.cover h1{font-size:clamp(2.1rem,6vw,3.6rem);font-weight:800;margin:6px 0}
+.cover .lvl{font-size:1.3rem;opacity:.92}
+.cover .lesson{display:inline-block;margin:18px 0;padding:14px 30px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+.cover .lesson div{font-size:1rem;opacity:.85}
+.cover .lesson strong{font-size:clamp(1.5rem,4vw,2.3rem);color:#f3d98b}
+.cover .motto{font-size:1.15rem;opacity:.95;margin-bottom:18px}
+.cover-hint{font-size:.85rem;opacity:.75}
+.ayah-card{background:var(--card);border:2px solid var(--accent);border-radius:22px;padding:22px 26px;text-align:center;box-shadow:var(--shadow);margin-bottom:16px}
+.ayah{font-family:'Amiri Quran','Amiri','Traditional Arabic','Scheherazade New',serif;font-size:clamp(1.4rem,3vw,2.1rem);line-height:2.3;color:var(--text)}
+.ref{color:var(--primary);font-weight:700;margin-top:6px;font-size:1rem}
+.vocab{width:100%;border-collapse:collapse;font-size:1rem}
+.vocab td{padding:6px 8px;border-bottom:1px dashed var(--line);vertical-align:top}
+.vocab td:first-child{font-weight:700;color:var(--primary);white-space:nowrap;width:1%}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:12px}
+.qa .q{font-weight:700}
+.qa .q::before{content:"❓ "}
+.mini-ayah{font-family:'Amiri Quran','Amiri','Traditional Arabic',serif;font-size:1.3rem;line-height:2.1;color:var(--text);background:var(--bg2);border-radius:12px;padding:8px 14px;margin:6px 0;text-align:center}
+.chain{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.chain .node{background:var(--primary);color:#fff;border-radius:14px;padding:10px 18px;font-weight:800}
+.chain .node.alt{background:var(--accent);color:#1c2b29}
+.chain .arr{align-self:center;color:var(--accent);font-size:1.5rem;font-weight:800}
+.timeline{position:relative;padding-right:26px}
+.timeline::before{content:"";position:absolute;right:8px;top:6px;bottom:6px;width:3px;background:var(--accent);border-radius:3px}
+.tl{position:relative;margin-bottom:14px}
+.tl::before{content:"";position:absolute;right:-24px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--primary);border:3px solid var(--bg)}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:var(--card)}
+.cmp th{padding:12px;font-size:1.05rem;color:#fff;background:var(--primary)}
+.cmp td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top;font-size:.98rem}
+.cmp td:first-child{font-weight:700;color:var(--primary)}
+.quiz-box{background:var(--card);border-radius:20px;padding:22px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.quiz-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.95rem;margin-bottom:8px}
+.qbar{height:8px;background:var(--bg2);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+.qtext{font-size:1.2rem;font-weight:700;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:right;background:var(--bg);border:2px solid var(--line);color:var(--text);padding:11px 16px;border-radius:12px;margin-bottom:10px;font-size:1.02rem;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--primary)}
+.opt.right{border-color:var(--ok);background:rgba(27,138,82,.14)}
+.opt.wrong{border-color:var(--bad);background:rgba(192,57,43,.12)}
+.feedback{margin-top:8px;padding:12px 16px;border-radius:12px;display:none}
+.feedback.show{display:block;animation:up .35s both}
+.feedback.good{background:rgba(27,138,82,.14);border-right:5px solid var(--ok)}
+.feedback.bad{background:rgba(192,57,43,.12);border-right:5px solid var(--bad)}
+.score-big{font-size:3rem;font-weight:800;color:var(--primary);text-align:center}
+.footer{display:flex;align-items:center;gap:12px;padding:8px 16px 10px;background:var(--card);border-top:1px solid var(--line);z-index:20}
+.footer .mid{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center}
+.counter{font-size:.85rem;color:var(--muted)}
+.progress{width:100%;height:8px;border-radius:8px;background:var(--bg2);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(270deg,var(--accent),var(--primary));transition:width .45s}
+.navbtn{background:var(--primary);color:#fff;border:0;border-radius:12px;padding:9px 20px;font-weight:700;font-size:1rem;flex:none}
+.navbtn:disabled{opacity:.35;cursor:not-allowed}
+.navbtn:not(:disabled):hover{background:var(--primary2)}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .brand small{display:none}
+  .slide{padding:18px 16px 36px}
+  .navbtn{padding:9px 12px}
+  .navbtn span{display:none}
+  .cmp td,.cmp th{padding:8px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">كمال الدين ووفاة الرسول ﷺ<small>مادة التربية الإسلامية · الثانية بكالوريا</small></div>
+  <nav class="nav-chips" id="navChips" aria-label="محاور الدرس"></nav>
+  <button class="icon-btn" id="fsBtn" title="ملء الشاشة" aria-label="ملء الشاشة">⛶</button>
+  <button class="icon-btn" id="themeBtn" title="الوضع الليلي / النهاري" aria-label="تبديل الوضع">🌙</button>
+</header>
+
+<main class="stage" id="stage">
+
+<!-- 1) الغلاف -->
+<section class="slide cover" data-axis="0">
+  <div class="inner">
+    <div class="bismillah anim">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <h1 class="anim">مادة التربية الإسلامية</h1>
+    <div class="lvl anim">الثانية بكالوريا</div>
+    <div class="lesson anim">
+      <div>الدرس:</div>
+      <strong>كمال الدين ووفاة الرسول ﷺ</strong>
+    </div>
+    <p class="motto anim">«اكتملت الرسالة فمات الرسول ﷺ، وبقي الدين محفوظًا يحمله أتباعه إلى يوم القيامة.»</p>
+    <div class="cover-hint anim">استعمل الأسهم ← → للتنقل بين الشرائح</div>
+  </div>
+</section>
+
+<!-- 2) الأهداف والخطة -->
+<section class="slide" data-axis="0">
+  <div class="wrap">
+    <h2 class="slide-title anim"><span class="ico">🎯</span>أهداف الدرس وخطته</h2>
+    <div class="divider"></div>
+    <p class="slide-sub anim">💬 في نهاية هذا الدرس، سأكون – بإذن الله – قادرًا على:</p>
+    <div class="grid">
+      <div class="card anim"><span class="num">1</span><p>شرح آية إكمال الدين وبيان مناسبة نزولها.</p></div>
+      <div class="card anim"><span class="num">2</span><p>بيان مظاهر كمال الدين الإسلامي.</p></div>
+      <div class="card anim"><span class="num">3</span><p>استخلاص أهم وصايا خطبة حجة الوداع.</p></div>
+      <div class="card anim"><span class="num">4</span><p>وصف أحداث وفاة الرسول ﷺ وموقف الصحابة منها.</p></div>
+      <div class="card anim"><span class="num">5</span><p>استنتاج الدروس والعبر وواجب المسلم بعد وفاته ﷺ.</p></div>
+    </div>
+    <div class="say anim">💬 <b>لنتعرف على خطتنا:</b></div>
+    <div class="chain anim">
+      <div class="node">آية إكمال الدين</div><div class="arr">←</div>
+      <div class="node">مظاهر كمال الدين</div><div class="arr">←</div>
+      <div class="node">حجة الوداع</div><div class="arr">←</div>
+      <div class="node">وفاة الرسول ﷺ</div><div class="arr">←</div>
+      <div class="node alt">الدروس والواجبات</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3) وضعية الانطلاق -->
+<section class="slide" data-axis="0">
+  <div class="wrap">
+    <h2 class="slide-title anim"><span class="ico">🧩</span>وضعية الانطلاق</h2>
+    <div class="divider"></div>
+    <div class="say anim">💬 <b>لاحظوا</b> هذا الموقف:</div>
+    <div class="quote anim">🗣️ قال أحدهم: «الإسلام دين قديم نزل منذ أربعة عشر قرنًا، فكيف يصلح لعصر الذكاء الاصطناعي؟ ولماذا لم يأتِ نبي جديد بعد محمد ﷺ؟»</div>
+    <div class="card anim" style="margin-top:16px">
+      <h3>أسئلة للنقاش:</h3>
+      <ol class="qs">
+        <li>ماذا يعني أن الدين «كامل»؟ وهل الكمال يعني الجمود؟</li>
+        <li>لماذا كانت رسالة محمد ﷺ خاتمة الرسالات؟</li>
+        <li>كيف استقبل الصحابة خبر وفاته ﷺ؟ وماذا تعلّمنا من ذلك؟</li>
+        <li>ما واجبنا نحو هذا الدين بعد وفاة الرسول ﷺ؟</li>
+      </ol>
+      <div class="say" style="margin-bottom:0">💬 من منكم يستطيع أن يجيب؟ علّلوا إجاباتكم.</div>
+      <button class="btn reveal-btn" style="margin-top:14px" data-show="🤔 فكر قبل أن تتابع" data-hide="إخفاء التمهيد">🤔 فكر قبل أن تتابع</button>
+      <div class="reveal">
+        <p><b>لنستخلص معًا:</b> كمال الدين لا يعني أنه يذكر كل جزئية بعينها، بل يعني أنه أتمّ الأصول والقواعد الكلية التي يُستنبط منها حكم كل جديد، فهو صالح لكل زمان ومكان.</p>
+        <p>ولما اكتمل الدين وبلّغ الرسول ﷺ الرسالة، انتهت مهمته فتوفاه الله، وبقي الوحي محفوظًا. فلنكتشف كيف تم ذلك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4) آية إكمال الدين -->
+<section class="slide" data-axis="1">
+  <div class="wrap">
+    <h2 class="slide-title anim"><span class="ico">📜</span>أولًا: آية إكمال الدين</h2>
+    <div class="divider"></div>
+    <div class="ayah-card anim">
+      <div class="ayah">الْيَوْمَ يَئِسَ الَّذِينَ كَفَرُوا مِن دِينِكُمْ فَلَا تَخْشَوْهُمْ وَاخْشَوْنِ ۚ الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِي وَرَضِيتُ لَكُمُ الْإِسْلَامَ دِينًا</div>
+      <div class="ref">سورة المائدة، من الآية 3</div>
+    </div>
+    <div class="grid g2">
+      <div class="card anim"><h3>📝 شرح المفردات</h3>
+        <table class="vocab">
+          <tr><td>اليوم</td><td>يوم عرفة في حجة الوداع.</td></tr>
+          <tr><td>يئس</td><td>انقطع رجاؤهم في القضاء على دينكم أو ردّكم عنه.</td></tr>
+          <tr><td>أكملت</td><td>أتممت أحكامه وأصوله فلا يحتاج إلى زيادة.</td></tr>
+          <tr><td>أتممت نعمتي</td><td>بإكمال الدين والهداية وإظهار الإسلام.</td></tr>
+          <tr><td>رضيت</td><td>اخترت لكم الإسلام دينًا لا يقبل غيره.</td></tr>
+        </table></div>
+      <div class="card anim"><h3>📌 مناسبة النزول</h3>
+        <p>نزلت يوم <b>الجمعة، يوم عرفة</b>، في <b>حجة الوداع سنة 10هـ</b>، والنبي ﷺ واقف بعرفة. وقد قال رجل من اليهود لعمر بن الخطاب رضي الله عنه: لو علينا نزلت هذه الآية لاتخذنا ذلك اليوم عيدًا، فقال عمر: إني لأعلم أي يوم نزلت؛ نزلت يوم عرفة في يوم جمعة. <span style="color:var(--muted)">(متفق عليه)</span></p></div>
+    </div>
+    <div class="card anim" style="margin-top:16px">
+      <h3>🔍 المعنى الإجمالي</h3>
+      <p>يخبر الله المؤمنين أن الكفار يئسوا من القضاء على الإسلام، فلا ينبغي أن يُخشَوا بل يُخشى الله وحده. ويمتنّ عليهم بثلاث نعم: <b>إكمال الدين</b>، و<b>إتمام النعمة</b>، و<b>الرضا بالإسلام دينًا</b>.</p>
+      <button class="btn small reveal-btn" style="margin-top:8px" data-show="ما الفرق بين الإكمال والإتمام؟" data-hide="إخفاء">ما الفرق بين الإكمال والإتمام؟</button>
+      <div class="reveal">
+        <p><b>الإكمال:</b> يتعلق بالدين نفسه؛ أي تمام أحكامه وتشريعاته فلا نقص فيها.</p>
+        <p><b>الإتمام:</b> يتعلق بالنعمة؛ أي تمام فضل الله على المؤمنين بالهداية والنصر والتمكين.</p>
+      </div>
+    </div>
+    <div class="say anim">💬 <b>ماذا نستنتج؟</b> بعد هذه الآية لم تنزل أحكام تشريعية كبرى، وتوفي النبي ﷺ بعدها بنحو ثلاثة أشهر؛ فهي إعلان باكتمال الرسالة.</div>
+  </div>
+</section>
+
+<!-- 5) مظاهر كمال الدين -->
+<section class="slide" data-axis="1">
+  <div class="wrap">
+    <h2 class="slide-title anim"><span class="ico">🌟</span>ثانيًا: مظاهر كمال الدين الإسلامي</h2>
+    <div class="divider"></div>
+    <div class="say anim">💬 <b>فكروا معي:</b> بماذا يظهر كمال الإسلام؟</div>
+    <div class="grid">
+      <div class="card anim"><h3>1️⃣ كمال العقيدة</h3><p>عقيدة توحيد خالص واضحة، تجيب عن أسئلة الوجود الكبرى وتوافق العقل والفطرة.</p></div>
+      <div class="card anim"><h3>2️⃣ كمال الشريعة</h3><p>أحكام شاملة لكل مجالات الحياة: العبادات والمعاملات والأسرة والاقتصاد والحكم.</p></div>
+      <div class="card anim"><h3>3️⃣ كمال الأخلاق</h3><p>قال ﷺ: «إنما بعثت لأتمم صالح الأخلاق» (رواه أحمد).</p></div>
+      <div class="card anim"><h3>4️⃣ الشمول</h3><p>يرعى الروح والجسد، والفرد والمجتمع، والدنيا والآخرة: ﴿مَّا فَرَّطْنَا فِي الْكِتَابِ مِن شَيْءٍ﴾ (الأنعام: 38).</p></div>
+      <div class="card anim"><h3>5️⃣ الصلاحية لكل زمان ومكان</h3><p>بقواعده الكلية ومقاصده الثابتة، وفتح باب الاجتهاد لما يستجد من قضايا.</p></div>
+      <div class="card anim"><h3>6️⃣ الحفظ الإلهي</h3><p>﴿إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ﴾ (الحجر: 9).</p></div>
+      <div class="card anim"><h3>7️⃣ اليسر ورفع الحرج</h3><p>﴿وَمَا جَعَلَ عَلَيْكُمْ فِي الدِّينِ مِنْ حَرَجٍ﴾ (الحج: 78).</p></div>
+      <div class="card anim"><h3>8️⃣ ختم النبوة</h3><p>﴿مَّا كَانَ مُحَمَّدٌ أَبَا أَحَدٍ مِّن رِّجَالِكُمْ وَلَٰكِن رَّسُولَ اللَّهِ وَخَاتَمَ النَّبِيِّينَ﴾ (الأحزاب: 40).</p></div>
+    </div>
+    <div class="big-idea anim">كمال الدين = ثبات في الأصول والمقاصد + مرونة في الوسائل والاجتهاد؛ فلا يحتاج إلى نبي جديد ولا إلى زيادة أو نقصان.</div>
+  </div>
+</section>
+
+<!-- 6) آثار كمال الدين -->
+<section class="slide" data-axis="1">
+  <div class="wrap">
+    <h2 class="slide-title anim"><span class="ico">⚖️</span>ما يترتب على كمال الدين</h2>
+    <div class="divider"></div>
+    <div class="grid g2">
+      <div class="card anim"><h3>🚫 تحريم الابتداع في الدين</h3>
+        <p>قال ﷺ: «من أحدث في أمرنا هذا ما ليس منه فهو رد» (متفق عليه). فالزيادة في العبادات اتهام ضمني للدين بالنقص.</p></div>
+      <div class="card anim"><h3>📌 الاكتفاء بالإسلام مرجعًا</h3>
+        <p>﴿وَمَن يَبْتَغِ غَيْرَ الْإِسْلَامِ دِينًا فَلَن يُقْبَلَ مِنْهُ﴾ (آل عمران: 85).</p></div>
+      <div class="card anim"><h3>🧠 مشروعية الاجتهاد</h3>
+        <p>الاجتهاد ليس زيادة في الدين، بل تنزيل لأصوله الكاملة على الوقائع الجديدة، كما في القضايا الطبية والمالية المعاصرة.</p></div>
+      <div class="card anim"><h3>🤲 شكر النعمة والثبات</h3>
+        <p>الرضا بالإسلام دينًا، والاعتزاز به، والعمل بأحكامه، والدعوة إليه بالحكمة.</p></div>
+    </div>
+    <div class="say anim">💬 <b>سؤال للقسم:</b> ما الفرق بين «البدعة» و«الاجتهاد»؟ <i>(البدعة إحداث في الدين بلا دليل، والاجتهاد استنباط حكم من الأدلة الشرعية.)</i></div>
+  </div>
+</section>
+
+<!-- 7) حجة الوداع -->
+<section class="slide" data-axis="2">
+  <div class="wrap">
+    <h2 class="slide-title anim"><span class="ico">🕋</span>ثالثًا: حجة الوداع (10هـ)</h2>
+    <div class="divider"></div>
+    <div class="say anim">💬 <b>لماذا سُمّيت حجة الوداع؟</b> لأن النبي ﷺ ودّع فيها الناس، ولم يحج بعدها، وقال: «لعلي لا ألقاكم بعد عامي هذا».</div>
+    <div class="grid">
+      <div class="card anim"><span class="tag">الزمان</span><p style="margin-top:8px">ذو الحجة سنة 10هـ، وهي الحجة الوحيدة للنبي ﷺ بعد الهجرة.</p></div>
+      <div class="card anim"><span class="tag">المكان</span><p style="margin-top:8px">خطب ﷺ بعرفة، وبمنى يوم النحر.</p></div>
+      <div class="card anim"><span class="tag">الحضور</span><p style="margin-top:8px">جمع عظيم من المسلمين يُقدَّر بعشرات الآلاف.</p></div>
+    </div>
+    <h3 class="anim" style="color:var(--primary);margin:18px 0 10px">📣 أهم مضامين خطبة الوداع</h3>
+    <div class="grid">
+      <div class="card anim"><h3>🩸 حرمة الدماء والأموال والأعراض</h3><p>«إن دماءكم وأموالكم حرام عليكم كحرمة يومكم هذا في شهركم هذا في بلدكم هذا» (رواه مسلم).</p></div>
+      <div class="card anim"><h3>⛓️ إبطال أمور الجاهلية</h3><p>وضع ربا الجاهلية ودماء الجاهلية: «ألا كل شيء من أمر الجاهلية تحت قدمي موضوع».</p></div>
+      <div class="card anim"><h3>👩 الوصية بالنساء</h3><p>«فاتقوا الله في النساء…» وبيان الحقوق المتبادلة بين الزوجين.</p></div>
+      <div class="card anim"><h3>📖 الاعتصام بكتاب الله</h3><p>«وقد تركت فيكم ما لن تضلوا بعده إن اعتصمتم به: كتاب الله» (رواه مسلم).</p></div>
+      <div class="card anim"><h3>🤝 المساواة والأخوة</h3><p>الناس سواسية، لا فضل لأحد على أحد إلا بالتقوى.</p></div>
+      <div class="card anim"><h3>📢 الإشهاد على البلاغ</h3><p>«ألا هل بلغت؟ اللهم اشهد» — وأمر الشاهد أن يبلّغ الغائب.</p></div>
+    </div>
+    <div class="big-idea anim">خطبة الوداع إعلان عالمي لحقوق الإنسان، وتلخيص لمقاصد الدين: حفظ النفس والمال والعرض والدين.</div>
+  </div>
+</section>
+
+<!-- 8) وفاة الرسول -->
+<section class="slide" data-axis="3">
+  <div class="wrap">
+    <h2 class="slide-title anim"><span class="ico">🕊️</span>رابعًا: وفاة الرسول ﷺ</h2>
+    <div class="divider"></div>
+    <div class="say anim">💬 <b>لنتتبع الأحداث:</b> بعد اكتمال الدين، بدأت علامات قرب الأجل.</div>
+    <div class="timeline anim">
+      <div class="tl card"><h3>🌙 إشارات قرب الأجل</h3><p>نزول سورة النصر ﴿إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ﴾ التي فهم منها ابن عباس رضي الله عنهما أنها إعلام بقرب أجله ﷺ، وقوله في حجة الوداع: «لعلي لا ألقاكم بعد عامي هذا».</p></div>
+      <div class="tl card"><h3>🤒 بداية المرض</h3><p>أواخر صفر سنة 11هـ، اشتد عليه الوجع، واستأذن أزواجه أن يُمرَّض في بيت عائشة رضي الله عنها.</p></div>
+      <div class="tl card"><h3>🕌 استخلاف أبي بكر في الصلاة</h3><p>قال ﷺ: «مُروا أبا بكر فليصلّ بالناس» (متفق عليه).</p></div>
+      <div class="tl card"><h3>📝 آخر الوصايا</h3><p>«الصلاة، الصلاة، وما ملكت أيمانكم» (رواه أبو داود وابن ماجه).</p></div>
+      <div class="tl card"><h3>🌅 الوفاة</h3><p>يوم الاثنين من ربيع الأول سنة 11هـ، وعمره 63 سنة، وكان آخر ما قال: «اللهم الرفيق الأعلى». ودُفن في حجرة عائشة رضي الله عنها حيث قُبض.</p></div>
+    </div>
+    <div class="ayah-card anim">
+      <div class="ayah">إِنَّكَ مَيِّتٌ وَإِنَّهُم مَّيِّتُونَ ﴿٣٠﴾</div>
+      <div class="ref">سورة الزمر، الآية 30</div>
+    </div>
+  </div>
+</section>
+
+<!-- 9) موقف الصحابة -->
+<section class="slide" data-axis="3">
+  <div class="wrap">
+    <h2 class="slide-title anim"><span class="ico">🤍</span>موقف الصحابة من الوفاة</h2>
+    <div class="divider"></div>
+    <div class="grid g2">
+      <div class="card anim" style="border-color:var(--accent)"><span class="tag">موقف عمر رضي الله عنه</span>
+        <p style="margin-top:8px">أصابته صدمة شديدة، فأنكر أن يكون النبي ﷺ قد مات، من شدة حبه له وتعلقه به.</p></div>
+      <div class="card anim" style="border-color:var(--primary)"><span class="tag">موقف أبي بكر رضي الله عنه</span>
+        <p style="margin-top:8px">دخل فكشف عن وجه النبي ﷺ وقبّله، ثم خرج إلى الناس فقال: «ألا من كان يعبد محمدًا ﷺ فإن محمدًا قد مات، ومن كان يعبد الله فإن الله حي لا يموت» (رواه البخاري).</p></div>
+    </div>
+    <div class="ayah-card anim" style="margin-top:16px">
+      <div class="ayah">وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ قَدْ خَلَتْ مِن قَبْلِهِ الرُّسُلُ ۚ أَفَإِن مَّاتَ أَوْ قُتِلَ انقَلَبْتُمْ عَلَىٰ أَعْقَابِكُمْ ۚ وَمَن يَنقَلِبْ عَلَىٰ عَقِبَيْهِ فَلَن يَضُرَّ اللَّهَ شَيْئًا ۗ وَسَيَجْزِي اللَّهُ الشَّاكِرِينَ ﴿١٤٤﴾</div>
+      <div class="ref">سورة آل عمران، الآية 144 — تلاها أبو بكر على الناس</div>
+    </div>
+    <div class="card anim">
+      <h3>🔍 ماذا نستفيد من موقف أبي بكر؟</h3>
+      <button class="btn small reveal-btn" data-show="اكتشف الدروس" data-hide="إخفاء">اكتشف الدروس</button>
+      <div class="reveal">
+        <p><b>1) العبادة لله وحده:</b> الرسول ﷺ بشر مبلّغ، والمعبود هو الحي الذي لا يموت.</p>
+        <p><b>2) الثبات عند المصائب:</b> بالرجوع إلى القرآن والعلم، لا إلى العاطفة وحدها.</p>
+        <p><b>3) استمرار الرسالة:</b> الدين لا يرتبط بحياة شخص، بل بالوحي المحفوظ.</p>
+        <p><b>4) حكمة القيادة:</b> حفظ وحدة الأمة في لحظة الخطر، ثم مبايعته خليفة.</p>
+      </div>
+    </div>
+    <div class="say anim">💬 قال عمر بعد سماع الآية: كأني لم أسمعها قبل ذلك. <b>لاحظوا</b> كيف أعاد القرآن التوازن للأمة.</div>
+  </div>
+</section>
+
+<!-- 10) الدروس والعبر -->
+<section class="slide" data-axis="4">
+  <div class="wrap">
+    <h2 class="slide-title anim"><span class="ico">💡</span>خامسًا: الدروس والعبر</h2>
+    <div class="divider"></div>
+    <table class="cmp anim">
+      <thead><tr><th>الحدث</th><th>الدرس المستفاد</th></tr></thead>
+      <tbody>
+        <tr><td>نزول آية الإكمال</td><td>الإسلام دين كامل لا يقبل زيادة ولا نقصانًا، ورضيه الله لعباده.</td></tr>
+        <tr><td>حجة الوداع</td><td>التأكيد على حقوق الإنسان والمساواة وحرمة الدماء والأموال.</td></tr>
+        <tr><td>الوفاة بعد الإكمال</td><td>انتهت مهمة البلاغ، والموت سنة جارية على الأنبياء وغيرهم.</td></tr>
+        <tr><td>موقف أبي بكر</td><td>التعلق بالله الحي، والثبات بالعلم عند الأزمات.</td></tr>
+        <tr><td>آخر الوصايا</td><td>مكانة الصلاة، والرفق بالضعفاء.</td></tr>
+        <tr><td>ختم النبوة</td><td>لا نبي بعده ﷺ، وكل ادعاء للنبوة باطل.</td></tr>
+      </tbody>
+    </table>
+    <h3 class="anim" style="color:var(--primary);margin:20px 0 10px">🧭 واجب المسلم بعد وفاة الرسول ﷺ</h3>
+    <div class="grid">
+      <div class="card anim"><h3>📖 الاعتصام بالكتاب والسنة</h3><p>فهما مصدر الهداية بعده ﷺ.</p></div>
+      <div class="card anim"><h3>❤️ محبته واتباعه</h3><p>﴿قُلْ إِن كُنتُمْ تُحِبُّونَ اللَّهَ فَاتَّبِعُونِي﴾ (آل عمران: 31).</p></div>
+      <div class="card anim"><h3>🤲 الصلاة عليه</h3><p>﴿إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ﴾ (الأحزاب: 56).</p></div>
+      <div class="card anim"><h3>📢 تبليغ الدين</h3><p>«بلّغوا عني ولو آية» (رواه البخاري).</p></div>
+      <div class="card anim"><h3>🛡️ الحفاظ على وحدة الأمة</h3><p>اقتداءً بالصحابة الذين اجتمعوا بعد وفاته.</p></div>
+      <div class="card anim"><h3>🚫 اجتناب البدع</h3><p>لأن الدين كامل لا يحتاج إلى إضافة.</p></div>
+    </div>
+    <div class="big-idea anim">الخلاصة: اكتمل الدين فتمت النعمة، وتوفي الرسول ﷺ بعد أن أدى الأمانة وبلّغ الرسالة، وبقي على الأمة أن تحمل هذا الدين علمًا وعملًا ودعوة.</div>
+  </div>
+</section>
+
+<!-- 11) Quiz -->
+<section class="slide" data-axis="4">
+  <div class="wrap">
+    <h2 class="slide-title anim"><span class="ico">📝</span>نشاط تفاعلي: اختبر فهمك</h2>
+    <div class="divider"></div>
+    <div class="quiz-box anim" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- 12) أسئلة التقويم -->
+<section class="slide" data-axis="4">
+  <div class="wrap">
+    <h2 class="slide-title anim"><span class="ico">✅</span>أسئلة التقويم مع نماذج الإجابة</h2>
+    <div class="divider"></div>
+    <div class="say anim">💬 أجيبوا في كراساتكم أولًا، ثم اضغطوا على «نموذج إجابة» للمقارنة.</div>
+    <div id="assess"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <button class="navbtn" id="prevBtn">→ <span>السابق</span></button>
+  <div class="mid">
+    <div class="progress"><i id="progressBar"></i></div>
+    <div class="counter" id="counter"></div>
+  </div>
+  <button class="navbtn" id="nextBtn"><span>التالي</span> ←</button>
+</footer>
+
+<script>
+var AXES=["المدخل","كمال الدين","حجة الوداع","وفاة الرسول ﷺ","الدروس والتقويم"];
+
+var ASSESS=[
+ ["متى وأين نزلت آية إكمال الدين؟","نزلت قوله تعالى: ﴿الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ...﴾ (المائدة: 3) يوم الجمعة، يوم عرفة، في حجة الوداع سنة 10هـ، والنبي ﷺ واقف بعرفة، كما أخبر بذلك عمر بن الخطاب رضي الله عنه."],
+ ["اشرح معنى إكمال الدين وإتمام النعمة.","إكمال الدين: تمام أصوله وأحكامه وتشريعاته فلا يحتاج إلى زيادة ولا يقبل نقصانًا. وإتمام النعمة: تمام فضل الله على المؤمنين بالهداية وظهور الإسلام والنصر. والرضا: اختيار الإسلام دينًا للناس لا يقبل الله غيره."],
+ ["اذكر ثلاثة من مظاهر كمال الدين الإسلامي.","1) كمال العقيدة القائمة على التوحيد الخالص. 2) كمال الشريعة وشمولها لكل مجالات الحياة. 3) صلاحيته لكل زمان ومكان بقواعده الكلية وفتح باب الاجتهاد. (ومنها أيضًا: كمال الأخلاق، والحفظ الإلهي، واليسر، وختم النبوة.)"],
+ ["استخرج ثلاث وصايا من خطبة حجة الوداع.","1) حرمة الدماء والأموال والأعراض. 2) الوصية بالنساء وبيان حقوقهن. 3) الاعتصام بكتاب الله: «وقد تركت فيكم ما لن تضلوا بعده إن اعتصمتم به: كتاب الله». (ومنها: إبطال أمور الجاهلية كالربا والثأر، والمساواة بين الناس.)"],
+ ["صف موقف أبي بكر رضي الله عنه عند وفاة الرسول ﷺ واستخرج منه درسين.","ثبت أبو بكر وقال: «من كان يعبد محمدًا فإن محمدًا قد مات، ومن كان يعبد الله فإن الله حي لا يموت»، وتلا: ﴿وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ قَدْ خَلَتْ مِن قَبْلِهِ الرُّسُلُ...﴾ (آل عمران: 144). من دروسه: إفراد الله بالعبادة، والثبات عند المصائب بالرجوع إلى القرآن، واستمرار الرسالة بعد وفاة الرسول ﷺ."],
+ ["ما واجب المسلم نحو الدين بعد وفاة الرسول ﷺ؟","الاعتصام بالكتاب والسنة، ومحبة الرسول ﷺ واتباعه، والصلاة عليه، وتبليغ الدين بالحكمة، والحفاظ على وحدة الأمة، واجتناب البدع لأن الدين كامل."]
+];
+
+var QUIZ=[
+ {q:"في أي سورة وردت آية ﴿الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ﴾؟",o:["سورة المائدة","سورة البقرة","سورة النصر","سورة آل عمران"],e:"وردت في سورة المائدة، الآية 3."},
+ {q:"متى نزلت آية إكمال الدين؟",o:["يوم عرفة في حجة الوداع سنة 10هـ","يوم فتح مكة سنة 8هـ","يوم بدر سنة 2هـ","يوم الهجرة"],e:"نزلت يوم الجمعة، يوم عرفة، في حجة الوداع سنة 10هـ."},
+ {q:"ما الذي يترتب على كمال الدين؟",o:["تحريم الابتداع في الدين","إلغاء الاجتهاد","الحاجة إلى نبي جديد","تغيير الأحكام القطعية"],e:"لأن الدين كامل فكل إحداث فيه مردود: «من أحدث في أمرنا هذا ما ليس منه فهو رد»."},
+ {q:"أي آية تدل على ختم النبوة؟",o:["﴿وَلَٰكِن رَّسُولَ اللَّهِ وَخَاتَمَ النَّبِيِّينَ﴾","﴿إِنَّكَ مَيِّتٌ وَإِنَّهُم مَّيِّتُونَ﴾","﴿إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ﴾","﴿وَمَا جَعَلَ عَلَيْكُمْ فِي الدِّينِ مِنْ حَرَجٍ﴾"],e:"الأحزاب: 40 تنص على أن محمدًا ﷺ خاتم النبيين."},
+ {q:"لماذا سُمّيت حجة الوداع بهذا الاسم؟",o:["لأن النبي ﷺ ودّع فيها الناس ولم يحج بعدها","لأنها كانت أول حجة في الإسلام","لأن الصحابة ودّعوا مكة","لأنها كانت في آخر الشهر"],e:"ودّع فيها النبي ﷺ أمته، وقال: «لعلي لا ألقاكم بعد عامي هذا»."},
+ {q:"أي مما يلي من مضامين خطبة الوداع؟",o:["حرمة الدماء والأموال والأعراض","إباحة ربا الجاهلية","التفاضل بالأنساب","ترك القرآن"],e:"«إن دماءكم وأموالكم حرام عليكم كحرمة يومكم هذا…» (رواه مسلم)."},
+ {q:"في بيت من مُرّض النبي ﷺ وتوفي؟",o:["عائشة رضي الله عنها","حفصة رضي الله عنها","فاطمة رضي الله عنها","أم سلمة رضي الله عنها"],e:"استأذن أزواجه أن يُمرّض في بيت عائشة، وفيه توفي ودُفن."},
+ {q:"كم كان عمر النبي ﷺ عند وفاته؟",o:["63 سنة","60 سنة","53 سنة","70 سنة"],e:"توفي ﷺ سنة 11هـ وعمره 63 سنة."},
+ {q:"أي آية تلاها أبو بكر عند وفاة الرسول ﷺ؟",o:["﴿وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ قَدْ خَلَتْ مِن قَبْلِهِ الرُّسُلُ﴾","﴿الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ﴾","﴿إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ﴾","﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾"],e:"تلا آية آل عمران 144 ليُذكّر الناس بأن الرسول بشر يموت."},
+ {q:"ما أبرز درس من موقف أبي بكر رضي الله عنه؟",o:["العبادة لله الحي الذي لا يموت والثبات عند المصائب","الاستسلام للحزن","ترك الدين بعد الوفاة","إنكار الوفاة"],e:"«من كان يعبد الله فإن الله حي لا يموت»."}
+];
+
+(function(){
+  var h="";
+  ASSESS.forEach(function(q,i){
+    h+='<div class="qa"><div class="q">'+(i+1)+'. '+q[0]+'</div><button class="btn small ghost reveal-btn" style="margin-top:8px" data-show="نموذج إجابة" data-hide="إخفاء الإجابة">نموذج إجابة</button><div class="reveal">'+q[1]+'</div></div>';
+  });
+  document.getElementById("assess").innerHTML=h;
+})();
+
+(function(){
+  var box=document.getElementById("quizBox"),qi=0,score=0,order=[];
+  var good=["أحسنت! إجابة صحيحة 👏","ممتاز! واصل هكذا 🌟","بارك الله فيك، فهمك سليم ✅","رائع! أنت على الطريق الصحيح 💪"];
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function start(){qi=0;score=0;order=shuffle(QUIZ.map(function(_,i){return i;}));render();}
+  function render(){
+    if(qi>=order.length)return end();
+    var Q=QUIZ[order[qi]];
+    var opts=shuffle(Q.o.map(function(t,i){return {t:t,ok:i===0};}));
+    box.innerHTML='<div class="quiz-meta"><span>السؤال '+(qi+1)+' / '+order.length+'</span><span>النقاط: '+score+'</span></div>'+
+      '<div class="qbar"><i style="width:'+(qi/order.length*100)+'%"></i></div>'+
+      '<div class="qtext">'+Q.q+'</div><div id="opts"></div><div class="feedback" id="fb"></div>'+
+      '<div style="text-align:left;margin-top:10px"><button class="btn" id="qNext" style="display:none">'+(qi===order.length-1?'عرض النتيجة':'السؤال التالي')+' ←</button></div>';
+    var oc=box.querySelector("#opts");
+    opts.forEach(function(o){
+      var b=document.createElement("button");b.className="opt";b.textContent=o.t;
+      b.onclick=function(){
+        oc.querySelectorAll(".opt").forEach(function(x,k){x.disabled=true;if(opts[k].ok)x.classList.add("right");});
+        var fb=box.querySelector("#fb");
+        if(o.ok){score++;fb.className="feedback show good";fb.innerHTML="<b>"+good[Math.floor(Math.random()*good.length)]+"</b><br>"+Q.e;}
+        else{b.classList.add("wrong");fb.className="feedback show bad";fb.innerHTML="<b>إجابة غير صحيحة.</b> الإجابة الصحيحة مظللة بالأخضر.<br>"+Q.e;}
+        var nb=box.querySelector("#qNext");nb.style.display="inline-flex";nb.onclick=function(){qi++;render();};
+      };
+      oc.appendChild(b);
+    });
+  }
+  function end(){
+    var n=order.length,p=Math.round(score/n*100),m;
+    if(p>=80)m="ممتاز! لقد استوعبت الدرس جيدًا، بارك الله فيك 🌟";
+    else if(p>=50)m="جيد! راجع النقاط التي أخطأت فيها لتتقنها 👍";
+    else m="لا بأس! أعد قراءة الدرس والمحاولة، فالتكرار يثبت الفهم 💪";
+    box.innerHTML='<div class="qbar"><i style="width:100%"></i></div><div class="score-big">'+score+' / '+n+'</div>'+
+      '<p style="text-align:center;font-size:1.2rem;font-weight:700">'+m+'</p>'+
+      '<div style="text-align:center;margin-top:14px"><button class="btn" id="qAgain">🔁 إعادة الاختبار</button></div>';
+    box.querySelector("#qAgain").onclick=start;
+  }
+  start();
+})();
+
+var slides=Array.prototype.slice.call(document.querySelectorAll(".slide")),cur=0;
+var chipsBox=document.getElementById("navChips"),chips=[];
+AXES.forEach(function(name,ai){
+  var first=slides.findIndex(function(s){return +s.dataset.axis===ai;});
+  if(first<0)return;
+  var b=document.createElement("button");b.className="chip";b.textContent=name;b.dataset.axis=ai;
+  b.onclick=function(){go(first);};
+  chipsBox.appendChild(b);chips.push(b);
+});
+function go(i){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove("active");
+  cur=i;
+  slides[cur].classList.add("active");
+  slides[cur].scrollTop=0;
+  var ax=+slides[cur].dataset.axis;
+  chips.forEach(function(c){var on=+c.dataset.axis===ax;c.classList.toggle("active",on);if(on)c.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});});
+  document.getElementById("progressBar").style.width=((cur+1)/slides.length*100)+"%";
+  document.getElementById("counter").textContent="الشريحة "+(cur+1)+" من "+slides.length;
+  document.getElementById("prevBtn").disabled=cur===0;
+  document.getElementById("nextBtn").disabled=cur===slides.length-1;
+}
+document.getElementById("prevBtn").onclick=function(){go(cur-1);};
+document.getElementById("nextBtn").onclick=function(){go(cur+1);};
+document.addEventListener("keydown",function(e){
+  var t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA/.test(t.tagName)))return;
+  if(e.key==="ArrowLeft"||e.key==="PageDown"||(e.key===" "&&t.tagName!=="BUTTON")){e.preventDefault();go(cur+1);}
+  else if(e.key==="ArrowRight"||e.key==="PageUp"){e.preventDefault();go(cur-1);}
+  else if(e.key==="Home"){go(0);}
+  else if(e.key==="End"){go(slides.length-1);}
+});
+(function(){
+  var x0=null,y0=null,st=document.getElementById("stage");
+  st.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  st.addEventListener("touchend",function(e){
+    if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
+    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){dx<0?go(cur+1):go(cur-1);}
+    x0=null;
+  },{passive:true});
+})();
+
+document.addEventListener("click",function(e){
+  var rb=e.target.closest(".reveal-btn");
+  if(rb){
+    var box=rb.nextElementSibling;
+    if(box&&box.classList.contains("reveal")){
+      var on=box.classList.toggle("show");
+      rb.textContent=on?rb.dataset.hide:rb.dataset.show;
+    }
+  }
+});
+
+var themeBtn=document.getElementById("themeBtn");
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  themeBtn.textContent=t==="dark"?"☀️":"🌙";
+  try{localStorage.setItem("kamal-theme",t);}catch(e){}
+}
+(function(){var t="light";try{t=localStorage.getItem("kamal-theme")||"light";}catch(e){}setTheme(t);})();
+themeBtn.onclick=function(){setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");};
+
+document.getElementById("fsBtn").onclick=function(){
+  if(!document.fullscreenElement){(document.documentElement.requestFullscreen||function(){}).call(document.documentElement);}
+  else{document.exitFullscreen();}
+};
+
+go(0);
+</script>
+</body>
+</html>
